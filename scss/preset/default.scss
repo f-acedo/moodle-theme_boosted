@@ -1,6 +1,10 @@
-// Theme Boosted
-// default preset.
-// 2022-2023 koditik.com
+/**
+ * Boosted default preset SCSS file
+ *
+ * @package   theme_boosted
+ * @copyright 2022-2025 koditik dev team
+ * @copyright 2026-2027 Fernando Acedo
+ */
 
 $gray-100: #f8f9fa !default;
 $gray-200: #e9ecef !default;
@@ -32,6 +36,8 @@ $info:      $cyan !default;
 $warning:   $orange !default;
 $danger:    $red !default;
 $secondary: $gray-600 !default;
+
+$bg-secondary: $gray-300 !default;
 
 $info-outline:    $cyan !default;
 $warning-outline: $orange !default;

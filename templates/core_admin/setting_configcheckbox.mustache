@@ -15,8 +15,9 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template  theme_boosted/setting_configcheckbox
-    @copyright 2022-2023 koditik.com
+    @template core_admin/setting_configcheckbox
+    @copyright 2022-2025 koditik dev team
+    @copyright 2026-2027 Fernando Acedo
 
     Admin checkbox setting template.
 
@@ -41,7 +42,7 @@
 <label class="switch">
   <input type="hidden" name="{{name}}" value="{{no}}">
   <input {{#readonly}}disabled{{/readonly}} type="checkbox" name="{{name}}" value="{{value}}" id="{{id}}" {{#checked}}checked{{/checked}} class="success checkbox__setting" >
-  <span class="slider round"></span>
+  <span class="toggle round"></span>
 </label>
         
         

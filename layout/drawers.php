@@ -18,7 +18,9 @@
  * A drawer based layout for the boosted theme.
  *
  * @package   theme_boosted
- * @copyright 2022-2023 koditik.com
+ * @copyright 2021 Bas Brands
+ * @copyright 2022-2025 koditik dev team
+ * @copyright 2026-2027 Fernando Acedo
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -29,10 +31,6 @@ require_once($CFG->dirroot . '/course/lib.php');
 
 // Add block button in editing mode.
 $addblockbutton = $OUTPUT->addblockbutton();
-
-user_preference_allow_ajax_update('drawer-open-nav', PARAM_ALPHA);
-user_preference_allow_ajax_update('drawer-open-index', PARAM_BOOL);
-user_preference_allow_ajax_update('drawer-open-block', PARAM_BOOL);
 
 if (isloggedin()) {
     $courseindexopen = (get_user_preferences('drawer-open-index', true) == true);
@@ -87,17 +85,7 @@ $header = $PAGE->activityheader;
 $headercontent = $header->export_for_template($renderer);
 
 // Footer.
-$footerblocks = $PAGE->theme->settings->footerlayout;
-
-$footerblocktitle1 = '';
-$footerblocktitle2 = '';
-$footerblocktitle3 = '';
-$footerblocktitle4 = '';
-
-$footerblockcontent1 = '';
-$footerblockcontent2 = '';
-$footerblockcontent3 = '';
-$footerblockcontent4 = '';
+$footerblocks = theme_boosted_footer_blocks($PAGE->theme);
 
 $hasfooterblocks = false;
 
@@ -106,17 +94,8 @@ if (!empty($PAGE->theme->settings->footerblockcontent1)) {
 }
 
 $showfootermobile = true;
-$footerblocktitle1 = $PAGE->theme->settings->footerblocktitle1;
-$footerblocktitle2 = $PAGE->theme->settings->footerblocktitle2;
-$footerblocktitle3 = $PAGE->theme->settings->footerblocktitle3;
-$footerblocktitle4 = $PAGE->theme->settings->footerblocktitle4;
 
-$footerblockcontent1 = $PAGE->theme->settings->footerblockcontent1;
-$footerblockcontent2 = $PAGE->theme->settings->footerblockcontent2;
-$footerblockcontent3 = $PAGE->theme->settings->footerblockcontent3;
-$footerblockcontent4 = $PAGE->theme->settings->footerblockcontent4;
-
-$footernote = $PAGE->theme->settings->footnote;
+$footernote = $PAGE->theme->settings->footnote ?? '';
 
 $socialicons = '';
 
@@ -130,7 +109,7 @@ if (!empty($PAGE->theme->settings->showfootermobile)) {
 
 if (!empty($PAGE->theme->settings->socialiconslist)) {
     $hassocialicons = true;
-    $socialiconslist = $PAGE->theme->settings->socialiconslist;
+    $socialiconslist = $PAGE->theme->settings->socialiconslist ?? '';
     $socialicons = $OUTPUT->social_icons($socialiconslist);
 }
 
@@ -159,14 +138,6 @@ $templatecontext = [
 
     'footernote' => $footernote,
     'footerblocks' => $footerblocks,
-    'footerblocktitle1' => $footerblocktitle1,
-    'footerblocktitle2' => $footerblocktitle2,
-    'footerblocktitle3' => $footerblocktitle3,
-    'footerblocktitle4' => $footerblocktitle4,
-    'footerblockcontent1' => $footerblockcontent1,
-    'footerblockcontent2' => $footerblockcontent2,
-    'footerblockcontent3' => $footerblockcontent3,
-    'footerblockcontent4' => $footerblockcontent4,
     'socialicons' => $socialicons,
 ];
 

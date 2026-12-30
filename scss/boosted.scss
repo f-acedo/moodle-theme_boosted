@@ -2,7 +2,8 @@
  * Boosted SCSS file
  *
  * @package   theme_boosted
- * @copyright 2022-2023 koditik.com
+ * @copyright 2022-2025 koditik dev team
+ * @copyright 2026-2027 Fernando Acedo
  *
  *
  */
@@ -18,7 +19,9 @@
  * 5. Forms
  * 5.1 Settings page forms
  * 6. Front Page
+ * 6.1 Slideshow
  * 7. Course Page
+ * 8. Login Page
  *************************/
 
 /*************************
@@ -80,9 +83,6 @@ h6 {
     content: "\f01a" !important;
 }
 
-.btn {
-    font-size: 1.2rem;
-}
 
 /*************************
 2. Colors
@@ -103,6 +103,12 @@ h5,
 h6 {
     color: $fontheadercolor;
 }
+
+/* Secondary badge */
+.badge.bg-secondary {
+    background-color: $gray-400 !important;
+}
+
 
 #page.drawers .main-inner,
 #topofscroll.main-inner {
@@ -147,7 +153,8 @@ h6 {
 }
 
 .navbar-toggler-icon::before {
-    font-family: "FontAwesome" !important;
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900;
     font-size: 1.5rem;
     content: "\f0c9";
     color: $headertextcolor !important;
@@ -206,7 +213,7 @@ h6 {
 
 .navbar-brand,
 .navbar-brand:hover {
-    color: $white;
+    color: $headertextcolor;
 }
 
 .navbar,
@@ -223,7 +230,7 @@ h6 {
 
 .dropdown-toggle::after:hover,
 .dropdown-toggle a:hover {
-    color: inherited !important;
+    color: inherit !important;
 }
 
 .navbar-toggler-icon {
@@ -286,14 +293,8 @@ h6 {
     color: $white;
 }
 
-.drawertoggle {
-    color: $red !important;
-    border: 2px solid $red !important;
-}
-
-#region-main-box {
-    background-color: $bgcolor;
-    overflow: hidden;
+[data-toggle=popover].btn {
+    margin-bottom: 0.2rem;
 }
 
 #region-main {
@@ -340,7 +341,7 @@ a.dropdown-item:hover {
     line-height: 1.5;
     border-radius: $border-radius;
     transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
-        border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+                border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
 .expandall a,
@@ -364,6 +365,7 @@ a.dropdown-item:hover {
 
 /* Footer */
 #page-footer,
+#page-footer h2,
 #page-footer h3,
 #page-footer a {
     background-color: $footerbgcolor !important;
@@ -437,8 +439,11 @@ a.dropdown-item:hover {
 /* Content height */
 #page-wrapper {
     height: 100vh;
-    flex-direction: inherit;
-    justify-content: center;
+}
+
+/* On mobile the wrapper is a flex column, as in Boost: this keeps the footer at the bottom of short pages. */
+#page-wrapper #page {
+    flex: 1 0 auto;
 }
 
 
@@ -447,22 +452,74 @@ a.dropdown-item:hover {
     .pagelayout-standard #page.drawers .main-inner,
     body.limitedwidth #page.drawers .main-inner,
     #page.drawers .main-inner,
-    #page.drawers .footer-popover,
-    #page-footer {
+    #page.drawers .footer-popover {
         max-width: $contentwidth !important;
         width: $contentwidth !important;
         margin: 0 auto;
     }
 }
 
-/* Page layout in desktop screens for 4.3 */
+#page-footer {
+    width: 100% !important;
+    padding-bottom: 1rem;
+}
+
+/* The "Data retention summary" link is in the user profile too. */
+#page-footer .tool_dataprivacy {
+    display: none;
+}
+
+/* Page layout in desktop screen for 4.3 */
 @media (min-width: 576px) {
     #page-wrapper {
         display: block;
     }
 
     #page-wrapper #page {
-        height: inherit;
+        height: 100vh;
+    }
+}
+
+/* Layouts with the footer outside #page: the footer goes after the content, at the bottom of the screen if there is room. */
+.pagelayout-login,
+.pagelayout-maintenance,
+.pagelayout-secure {
+    #page-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    #page-wrapper #page {
+        flex: 1 0 auto;
+        height: auto;
+    }
+}
+
+/* The login box stays centred in the space above the footer. */
+.pagelayout-login {
+    #page-wrapper #page {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #page-content {
+        flex: 1 0 auto;
+    }
+
+    #region-main-box,
+    #region-main {
+        display: flex;
+    }
+
+    .login-wrapper {
+        flex: 1 1 auto;
+        height: auto;
+        min-width: 0;
+        /* Without it, the box touches the top of the page in low windows. */
+        padding-top: 2rem;
     }
 }
 
@@ -483,6 +540,37 @@ a.dropdown-item:hover {
     margin-top: 0;
     margin-bottom: 0;
 }
+
+/* Without those margins, the search box of the site administration touches the navbar. */
+.header-maxwidth {
+    padding-top: 1rem;
+}
+
+/* Without that padding, the title and the content touch the edge on mobile: Boost gives them this one only from 768px. */
+@media (max-width: 767.98px) {
+    .header-maxwidth,
+    #page.drawers div[role="main"] {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+/* Notification badge */
+.navbar .count-container {
+    padding: 3px;
+    border-radius: 5px;
+    font-size: 12px;
+    top: 12px;
+}
+
+[data-region=right-hand-drawer].drawer {
+    width: 400px;
+}
+
+[data-region=favourite-icon-container] {
+    width: 1.3rem;
+}
+
 
 /* Expand lesson title to more one line and remove ellipsis */
 #page-enrol-index.enableenrollayout
@@ -523,9 +611,11 @@ div[id$="-reactive-debugpanel"]
     outline-color: transparent;
 }
 
+/* Both fonts, so that a brand icon also shows without "fa-brands" in its name. */
 .socialbox a i {
-    font-family: "FontAwesome" !important;
-    color: $white !important;
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands";
+    font-synthesis: none;
+    color: $footertextcolor !important;
     line-height: 1.5;
 }
 
@@ -621,6 +711,13 @@ a:not([class]):focus,
 5. Forms
 **************************/
 
+/* Buttons */
+.btn {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+
 /* Radio */
 input[type="radio"] {
     margin: 0;
@@ -630,8 +727,9 @@ input[type="radio"] {
     color: $gray-800;
     width: 1.2rem !important;
     height: 1.2rem !important;
-    border: 2px solid $gray-800;
+    border: 2px solid $gray-400;
     border-radius: 50%;
+    margin-left: 30px;
     transition-property: background-color;
     transition-duration: 0.3s;
 }
@@ -654,9 +752,10 @@ input[type="checkbox"] {
     appearance: none;
     transform: scale(1.2);
     background-color: $gray-300;
-    border: 1px solid $gray-400;
+    border: 2px solid $gray-400;
     padding: 0.5rem;
     margin-right: 0.5rem;
+    margin-left: 0;
     border-radius: $border-radius-xs;
     display: inline-block;
     transition-property: background-color;
@@ -668,7 +767,8 @@ input[type="checkbox"]:checked {
 }
 
 input[type="checkbox"]:checked:after {
-    font-family: "FontAwesome" !important;
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900;
     content: "\2714";
     font-size: 0.9rem;
     position: absolute;
@@ -678,7 +778,7 @@ input[type="checkbox"]:checked:after {
 }
 
 input[type="checkbox"] + label {
-    margin-left: 1.5rem;
+    margin-left: 0.2rem;
 }
 
 .fa-check.text-success {
@@ -695,7 +795,12 @@ input[type="checkbox"] + label {
     padding-left: 0;
 }
 
+/* Bootstrap places it absolutely, over the space that .form-check has no longer: it covered the start of the text. */
 .form-check-input {
+    position: static;
+    flex-shrink: 0;
+    align-self: flex-start;
+    vertical-align: middle;
     margin-top: 0.2rem;
     margin-left: 0;
 }
@@ -713,12 +818,26 @@ span.text {
 /* Filepicker */
 .filepicker-filelist .filepicker-container,
 .filemanager.fm-noitems .fm-empty-container {
-    border: 2px dashed $primary;
+    border: 2px dashed $gray-600;
+}
+
+.file-picker .fp-content {
+    height: auto;
 }
 
 .fp-navbar {
-    border: 1px solid $gray-400;
+    border: 2px solid $gray-600;
     background-color: $gray-200;
+}
+
+.fp-repo-items,
+.fp-repo-items card {
+    height: 100%;
+}
+
+.fp-content {
+    border: 2px solid $gray-600;
+    height: 100%;
 }
 
 .fp-viewbar {
@@ -726,7 +845,7 @@ span.text {
 }
 
 .search-box__input {
-    border: 1px solid $gray-400 !important;
+    border: 2px solid $gray-400 !important;
     border-radius: $border-radius-xs 0 0 $border-radius-xs;
 }
 
@@ -742,7 +861,7 @@ input.form-control[type="text"],
 .custom-select {
     background-color: $gray-200 !important;
     color: $gray-800 !important;
-    border: 1px solid $gray-500 !important;
+    border: 2px solid $gray-400 !important;
     border-radius: $border-radius-xs !important;
 }
 
@@ -757,10 +876,16 @@ textarea[cols],
 .form-filemanager,
 .editor_atto_wrap,
 .mceEditor {
-    max-width: 652px !important;
+/*    max-width: 800px !important;*/
 }
 
+
 /* Editors */
+.tox-tinymce.tox-fullscreen {
+    width: 100% !important;
+    height: 100% !important;
+}
+
 .tox .tox-statusbar,
 .tox:not(.tox-tinymce-inline) .tox-editor-header,
 .tox .tox-menubar,
@@ -794,8 +919,7 @@ textarea[cols],
 
 .simplesearchform .form-control,
 .simplesearchform .btn {
-    width: auto;
-    height: 47px !important;
+    height: 3rem !important;
 }
 
 .simplesearchform .btn .icon {
@@ -814,12 +938,33 @@ input[type="text"]:focus {
     width: 1rem !important;
 }
 
+/* The language icon is wider than the others: with their width it covers the start of the text. */
+.langmenu .icon {
+    width: auto !important;
+}
+
+/* Without the size and margin of the buttons, it is in line with the "Log in" link next to it. */
+.langmenu .btn {
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+
+label.form-check-label {
+    padding-left: 10px;
+}
+
+/* Date Picker */
+fdate_time_selector {
+    width: max-content;
+}
+
+
 /*************************
 5.1 Settings forms
 **************************/
 
 .form-setting .form-description {
-    max-width: 652px !important;
+    /*max-width: 800px !important;*/
     font-style: italic;
 }
 
@@ -841,8 +986,8 @@ input[type="text"]:focus {
     display: none;
 }
 
-/* The slider */
-.slider {
+/* The toggle */
+.toggle {
     position: absolute;
     cursor: pointer;
     top: 0;
@@ -854,8 +999,8 @@ input[type="text"]:focus {
     transition: 0.4s;
 }
 
-.slider:before {
-    border: 1px solid $gray-300;
+.toggle:before {
+    border: 2px solid $gray-800;
     position: absolute;
     content: "";
     height: 20px;
@@ -866,24 +1011,25 @@ input[type="text"]:focus {
     transition: 0.4s;
 }
 
-input.success:checked + .slider {
+input.success:checked + .toggle {
     background-color: $green;
 }
 
-input:focus + .slider {
+input:focus + .toggle {
     box-shadow: 0 0 1px $primary;
 }
 
-input:checked + .slider:before {
+input:checked + .toggle:before {
     transform: translateX(32px);
 }
 
-.slider.round {
+.toggle.round {
     border-radius: 20px;
 }
 
-.slider.round:before {
+.toggle.round:before {
     border-radius: 50%;
+    border-color: $gray-500;
 }
 
 .form-filetypes-descriptions,
@@ -899,18 +1045,6 @@ input:checked + .slider:before {
     font-weight: normal;
     padding: 1rem;
     border-radius: $border-radius-lg;
-    width: 80%;
-}
-
-.boostedbanner {
-    text-align:center;
-    font-size: 1.5rem;
-    font-weight: bolder;
-    background-color: $purple;
-    color: $white;
-    border-radius: $border-radius-lg;
-    padding: 2rem 1rem;
-    margin: 5rem 0;
 }
 
 /*************************
@@ -954,6 +1088,12 @@ input:checked + .slider:before {
     height: 260px;
 }
 
+/* Cropped, not stretched. */
+.courses-list .card-img-top {
+    height: 190px;
+    object-fit: cover;
+}
+
 .courses-list .card {
     height: 12vw;
     object-fit: cover;
@@ -974,7 +1114,10 @@ input:checked + .slider:before {
     height: 3.5rem;
     font-size: 1.4rem !important;
     display: -webkit-box;
+    -webkit-box-orient: vertical; /* Without it, long texts are cut without the ellipsis. */
     -webkit-line-clamp: 2;
+    -moz-line-clamp: 2;
+    line-clamp: 2;
     text-align: left;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -985,7 +1128,10 @@ input:checked + .slider:before {
     height: 4.5rem;
     font-size: 1rem !important;
     display: -webkit-box;
+    -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
+    -moz-line-clamp: 3;
+    line-clamp: 3;
     text-align: left;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1043,7 +1189,7 @@ h3.card-title.course-title {
 }
 
 .courses-list .card .card-title {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.25rem;
 }
 
 /* Remove activity type in course page */
@@ -1081,6 +1227,35 @@ a.dropdown-item:hover {
     z-index: 1000;
 }
 
+/* ************************
+6.1. Slideshow
+************************* */
+
+@media only screen and (max-width: 1023px) {
+    .slideshow {
+        height: 280px;
+    }
+    .image-list {
+        gap: 10px;
+        scroll-snap-type: x mandatory;
+    }
+}
+
+.slideshow {
+    width: 100vw;
+    height: 33vw;
+    background-size: cover;
+    background-repeat: no-repeat;
+    animation: slideshow var(--slide-duration) ease-in-out infinite;
+}
+
+@keyframes slideshow {
+    0% { background-image: url("image1.jpg"); }
+    33% { background-image: url("image2.jpg"); }
+    66% { background-image: url("image3.jpg"); }
+    100% { background-image: url("image1.jpg"); }
+}
+
 
 /*************************
 7. Course Page
@@ -1091,8 +1266,13 @@ a.dropdown-item:hover {
     font-weight: normal;
 }
 
+section .activity .activityinstance {
+    margin-bottom: 0 !important;
+}
+
+
 /*************************
-7. Login Page
+8. Login Page
 **************************/
 
 /* Login button */

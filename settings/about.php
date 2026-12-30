@@ -15,10 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Version details
+ * About page settings
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -28,11 +29,13 @@ defined('MOODLE_INTERNAL') || die;
 // About heading.
 $page = new admin_settingpage('theme_boosted_about', get_string('aboutsettings', 'theme_boosted'));
 
+$plugininfo = core_plugin_manager::instance()->get_plugin_info('theme_boosted');
+$versionboosted = $plugininfo->release;
 
 // About text.
-    $output = '<h5><b>Moodle version: </b>'.$CFG->release.'</h5>'.
-              '<h5><b>'.get_string('pluginname', 'theme_boosted').
-              ' version:</b> 1.3.0 (Build: '.get_config('theme_boosted', 'version').
+    $output = '<h5><b>' . get_string('versionmoodle', 'theme_boosted') . '</b> ' . $CFG->release . '</h5>' .
+              '<h5><b>' . get_string('versionboosted', 'theme_boosted') . '</b> ' . $versionboosted .
+              ' (Build: ' . get_config('theme_boosted', 'version') .
               ')</h5>';
 
     $output .= '<br><br>';
@@ -44,26 +47,28 @@ $page = new admin_settingpage('theme_boosted_about', get_string('aboutsettings',
     $output .= get_string('support', 'theme_boosted');
     $output .= get_string('information', 'theme_boosted');
 
-    $output .= '<br><h4>Licenses</h4>';
+    $output .= '<br><h4>' . get_string('licenses', 'theme_boosted') . '</h4>';
 
-    $output .= '<p><b>Boosted is licensed under:</b><br>
-                GPL v3 (GNU General Public License) - <a href="https://www.gnu.org/licenses" target="_blank">
-                https://www.gnu.org/licenses</a></p>';
+    $output .= '<p><b>' . get_string('licenseboosted', 'theme_boosted') . '</b><br>
+                GPL v3 (GNU General Public License) -
+                <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">
+                https://www.gnu.org/licenses/gpl-3.0.html</a></p>';
 
-    $output .= '<p><b>The Google Fonts included are licensed under:</b><br>
-                SIL Open Font License v1.1 - <a href="https://scripts.sil.org/OFL" target="_blank">
-                https://scripts.sil.org/OFL</a><br></p>';
+    $output .= '<p><b>' . get_string('licensefonts', 'theme_boosted') . '</b><br>
+                Roboto: Apache License 2.0 - <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">
+                https://www.apache.org/licenses/LICENSE-2.0</a><br>
+                ' . get_string('licenseotherfonts', 'theme_boosted') . ' SIL Open Font License v1.1 -
+                <a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener">
+                https://openfontlicense.org/open-font-license-official-text/</a><br></p>';
 
-    $output .= '<br><p><span style="font-weight: bolder;">Boosted<br>&copy;2022-'.date("Y").' koditik</p>';
-    $output .= '<p><span style="font-weight: bolder;">
-                Boosted and Koditik</span> are not affiliated with or endorsed by Moodle.</p>';
-    $output .= '<div class="boostedbanner">'.get_string('demo', 'theme_boosted').'<br><br>
-                <a href="https://koditik.com/demo/moodle" target="_blank" style="color: #fff;">
-                https://koditik.com/demo/moodle
-                </a></div>';
+    $output .= '<br><p><span style="font-weight: bolder;">Boosted</span><br>
+                &copy; 2022-2025 koditik dev team<br>&copy; 2026-2027 Fernando Acedo</p>';
+    $output .= '<p>' . get_string('notaffiliated', 'theme_boosted') . '</p>';
 
-    $page->add(new admin_setting_heading('theme_boosted_about',
-                                         get_string('about', 'theme_boosted'),
-                                         format_text($output, FORMAT_MARKDOWN)));
+    $page->add(new admin_setting_heading(
+        'theme_boosted_about',
+        get_string('about', 'theme_boosted'),
+        format_text($output, FORMAT_MARKDOWN)
+    ));
 
     $settings->add($page);

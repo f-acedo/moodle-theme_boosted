@@ -15,8 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Boosted theme settings.
+ *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

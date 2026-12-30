@@ -18,7 +18,7 @@
  * A secure layout for the boosted theme.
  *
  * @package   theme_boosted
- * @copyright 2022 koditik.com
+ * @copyright 2016 Damyon Wiese
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -33,8 +33,13 @@ $templatecontext = [
     'output' => $OUTPUT,
     'bodyattributes' => $bodyattributes,
     'sidepreblocks' => $blockshtml,
-    'hasblocks' => $hasblocks
+    'hasblocks' => $hasblocks,
 ];
 
-echo $OUTPUT->render_from_template('theme_boosted/secure', $templatecontext);
+if (empty($PAGE->layout_options['noactivityheader'])) {
+    $header = $PAGE->activityheader;
+    $renderer = $PAGE->get_renderer('core');
+    $templatecontext['headercontent'] = $header->export_for_template($renderer);
+}
 
+echo $OUTPUT->render_from_template('theme_boosted/secure', $templatecontext);

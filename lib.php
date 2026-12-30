@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Theme functions.
+ * Boosted theme functions.
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2016 Frédéric Massart - FMCorz.net
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -36,10 +38,8 @@ function theme_boosted_get_main_scss_content($theme) {
 
     if ($filename == 'default.scss') {
         $scss .= file_get_contents($CFG->dirroot . '/theme/boosted/scss/preset/default.scss');
-
     } else if ($filename == 'plain.scss') {
         $scss .= file_get_contents($CFG->dirroot . '/theme/boosted/scss/preset/plain.scss');
-
     } else {
         // Safety fallback - maybe new installs etc.
         $scss .= file_get_contents($CFG->dirroot . '/theme/boosted/scss/preset/default.scss');
@@ -59,9 +59,11 @@ function theme_boosted_get_main_scss_content($theme) {
  * Get SCSS to prepend.
  *
  * @param theme_config $theme The theme config object.
- * @return array
+ * @return string
  */
 function theme_boosted_get_pre_scss($theme) {
+    global $CFG;
+
     $scss = '';
     $configurable = [
         // Config key => [variableName, ...].
@@ -93,10 +95,13 @@ function theme_boosted_get_pre_scss($theme) {
         if (empty($value)) {
             continue;
         }
-        array_map(function($target) use (&$scss, $value) {
+        array_map(function ($target) use (&$scss, $value) {
             $scss .= '$' . $target . ': ' . $value . ";\n";
         }, (array) $targets);
     }
+
+    // Load pre.scss, after the variables of the settings: it can use them.
+    $scss .= file_get_contents($CFG->dirroot . '/theme/boosted/scss/boosted/pre.scss');
 
     // Prepend pre-scss.
     if (!empty($theme->settings->scsspre)) {
@@ -119,14 +124,14 @@ function theme_boosted_get_extra_scss($theme) {
     // Sets the background image, and its settings.
     $backgroundimageurl = $theme->setting_file_url('backgroundimage', 'backgroundimage');
     if (!empty($backgroundimageurl)) {
-        $content .= '@media(min-width: 768px) {body {background-image: url('.$backgroundimageurl.'); background-size: cover;}}';
+        $content .= '@media(min-width: 768px) {body {background-image: url(' . $backgroundimageurl . '); background-size: cover;}}';
     }
 
     // Sets the login background image.
     $loginbackgroundimageurl = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage');
     if (!empty($loginbackgroundimageurl)) {
         $content .= '@media(min-width: 768px) {body.pagelayout-login #page {
-                                                background-image: url('.$loginbackgroundimageurl.');
+                                                background-image: url(' . $loginbackgroundimageurl . ');
                                                 background-repeat: no-repeat;
                                                 background-size: cover;
                                                 background-position: center center;}';
@@ -139,7 +144,7 @@ function theme_boosted_get_extra_scss($theme) {
     $bannerimageurl = $theme->setting_file_url('bannerimage', 'bannerimage');
     if (!empty($bannerimageurl)) {
         $content .= '#top-banner { ';
-        $content .= 'background-image: url('.$bannerimageurl. ');
+        $content .= 'background-image: url(' . $bannerimageurl . ');
                      background-repeat: no-repeat;
                      background-size: cover;
                      background-position: center center;
@@ -148,27 +153,27 @@ function theme_boosted_get_extra_scss($theme) {
     }
 
     // Load main font.
-    $customfontmain = $CFG->wwwroot . '/theme/boosted/fonts/' . $theme->settings->customfontmain;
-    if (!empty($customfontmain)) {
-        $content .= '/* CustomMainFont */'.
+    if (!empty($theme->settings->customfontmain)) {
+        $customfontmainurl = $CFG->wwwroot . '/theme/boosted/fonts/' . $theme->settings->customfontmain;
+        $content .= '/* CustomMainFont */' .
         '@font-face {font-family: CustomMainFont;
                      font-display: swap;
                      font-style: normal;
                      font-weight: 400;
-                     src: url('.$customfontmain.') format("woff2");}';
+                     src: url(' . $customfontmainurl . ') format("woff2");}';
 
         $content .= 'body {font-family: CustomMainFont, sans-serif;}';
     }
 
     // Load headings font.
-    $customfontheaderurl = $CFG->wwwroot . '/theme/boosted/fonts/' . $theme->settings->customfontheader;
-    if (!empty($customfontheaderurl)) {
-        $content .= '/* CustomHeadingFont */'.
-        $content .= '@font-face {font-family: CustomHeadingFont;
-                                 font-display: swap;
-                                 font-style: normal;
-                                 font-weight: 700;
-                                 src: url('.$customfontheaderurl.') format("woff2");}';
+    if (!empty($theme->settings->customfontheader)) {
+        $customfontheaderurl = $CFG->wwwroot . '/theme/boosted/fonts/' . $theme->settings->customfontheader;
+        $content .= '/* CustomHeadingFont */' .
+        '@font-face {font-family: CustomHeadingFont;
+                     font-display: swap;
+                     font-style: normal;
+                     font-weight: 700;
+                     src: url(' . $customfontheaderurl . ') format("woff2");}';
         $content .= 'h1, h2, h3, h4, h5, h6 {font-family: CustomHeadingFont, sans-serif;}';
     }
 
@@ -186,7 +191,7 @@ function theme_boosted_get_extra_scss($theme) {
  */
 function theme_boosted_get_precompiled_css() {
     global $CFG;
-    return file_get_contents($CFG->wwwroot . '/theme/boost/style/moodle.css');
+    return file_get_contents($CFG->dirroot . '/theme/boost/style/moodle.css');
 }
 
 /**
@@ -201,14 +206,9 @@ function theme_boosted_get_precompiled_css() {
  * @param array $options
  * @return bool
  */
-function theme_boosted_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = array()) {
-    if ($context->contextlevel == CONTEXT_SYSTEM && ($filearea === 'logo') ||
-                                                     ($filearea === 'favicon') ||
-                                                     ($filearea === 'backgroundimage') ||
-                                                     ($filearea === 'loginbackgroundimage') ||
-                                                     ($filearea === 'bannerimage') ||
-                                                     ($filearea === 'customfontmain') ||
-                                                     ($filearea === 'customfontheader')) {
+function theme_boosted_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    $fileareas = ['favicon', 'backgroundimage', 'loginbackgroundimage', 'bannerimage'];
+    if ($context->contextlevel == CONTEXT_SYSTEM && in_array($filearea, $fileareas)) {
         $theme = theme_config::load('boosted');
         // By default, theme files must be cache-able by both browsers and proxies.
         if (!array_key_exists('cacheability', $options)) {
@@ -218,4 +218,23 @@ function theme_boosted_pluginfile($course, $cm, $context, $filearea, $args, $for
     } else {
         send_file_not_found();
     }
+}
+
+/**
+ * Footer blocks to show, as many as the "Number of blocks" setting says (0 to 4).
+ *
+ * @param theme_config $theme The theme config object.
+ * @return array List of blocks with index, title and content for the footer template.
+ */
+function theme_boosted_footer_blocks($theme) {
+    $count = min(4, max(0, (int) ($theme->settings->footerlayout ?? 4)));
+    $blocks = [];
+    for ($i = 1; $i <= $count; $i++) {
+        $blocks[] = [
+            'index' => $i,
+            'title' => $theme->settings->{'footerblocktitle' . $i} ?? '',
+            'content' => $theme->settings->{'footerblockcontent' . $i} ?? '',
+        ];
+    }
+    return $blocks;
 }

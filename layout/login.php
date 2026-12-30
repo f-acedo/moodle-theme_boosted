@@ -18,7 +18,9 @@
  * Login page layout for boosted theme.
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2016 Damyon Wiese
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -34,6 +36,9 @@ $templatecontext = [
     'output' => $OUTPUT,
     'bodyattributes' => $bodyattributes,
     'loginboxalign' => $loginboxalign,
+    'footernote' => $PAGE->theme->settings->footnote ?? '',
+    'footerblocks' => theme_boosted_footer_blocks($PAGE->theme),
+    'socialicons' => $OUTPUT->social_icons($PAGE->theme->settings->socialiconslist ?? ''),
 ];
 
 echo $OUTPUT->render_from_template('theme_boosted/login', $templatecontext);

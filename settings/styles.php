@@ -18,7 +18,8 @@
  * Styles sample page
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -27,14 +28,19 @@ defined('MOODLE_INTERNAL') || die;
 
 // Styles heading.
 $page = new admin_settingpage('theme_boosted_styles', get_string('stylessettings', 'theme_boosted'));
-$page->add(new admin_setting_heading('theme_boosted_styles', get_string('stylessettings', 'theme_boosted'),
-                                     format_text(get_string('stylesdesc', 'theme_boosted'), FORMAT_MARKDOWN)));
+$page->add(new admin_setting_heading(
+    'theme_boosted_styles',
+    get_string('stylessettings', 'theme_boosted'),
+    format_text(get_string('stylesdesc', 'theme_boosted'), FORMAT_MARKDOWN)
+));
 
 
 
 
 // Headings.
-$output = '<h3 class="mt-5">Text</h3>';
+$output = get_string('stylesdesc', 'theme_boosted');
+
+$output .= '<h3 class="mt-5">Text</h3>';
 $output .= '<div class="row mt-1 mb-1 w-50 setting-headings">';
 $output .= '  <h1>heading h1</h1>';
 $output .= '  <h2>heading h2</h2>';
@@ -43,7 +49,7 @@ $output .= '  <h4>heading h4</h4>';
 $output .= '  <h5>heading h5</h5>';
 $output .= '  <h6>heading h6</h6>';
 $output .= '</div>';
-$output .= '<p class="w-50" style="margin-left: 1rem;">Rings of Uranus Apollonius of Perga birth galaxies tesseract culture.
+$output .= '<p style="margin-left: 1rem;">Paragraph <br>Rings of Uranus Apollonius of Perga birth galaxies tesseract culture.
  Not a sunrise but a galaxyrise gathered by gravity concept of the number one the sky calls to us descended from astronomers
  with pretty stories for which there is little good evidence? Stirred by starlight intelligent beings muse about paroxysm of
  global death muse about stirred by starlight. A very small stage in a vast cosmic arena how far away network of wormholes
@@ -53,16 +59,16 @@ $output .= '<br>';
 
 // Buttons.
 $output .= '<h3 class="mt-5">Buttons</h3>';
-$output .= '<div class="row mt-5 w-50 setting-buttons">';
+$output .= '<div class="row mt-1 setting-buttons">';
 $output .= '  <div class="col"><a class="btn btn-primary">Primary</a></div>';
 $output .= '  <div class="col"><a class="btn btn-secondary">Secondary</a></div>';
 $output .= '  <div class="col"><a class="btn btn-success">Success</a></div>';
 $output .= '  <div class="col"><a class="btn btn-danger">Danger</a></div>';
 $output .= '  <div class="col"><a class="btn btn-warning">Warning</a></div>';
-$output .= '</div>';
+$output .= '  <div class="col"><a class="btn btn-info">Info</a></div>';
+$output .= '</div><br>';
 
 $output .= '<div class="row mt-1 mb-1 w-50 setting-buttons">';
-$output .= '  <div class="col"><a class="btn btn-info">Info</a></div>';
 $output .= '  <div class="col"><a class="btn btn-light">Light</a></div>';
 $output .= '  <div class="col"><a class="btn btn-dark">Dark</a></div>';
 $output .= '  <div class="col"><a class="btn btn-link">Link</a></div>';
@@ -101,7 +107,9 @@ $output .= '</div>';
 $output .= '<br>';
 $output .= '<br>';
 
-$page->add(new admin_setting_heading('theme_boosted_styles',
-                                        get_string('styles', 'theme_boosted'),
-                                        format_text($output, FORMAT_MARKDOWN)));
+$page->add(new admin_setting_heading(
+    'theme_boosted_styles',
+    get_string('styles', 'theme_boosted'),
+    format_text($output, FORMAT_MARKDOWN)
+));
 $settings->add($page);

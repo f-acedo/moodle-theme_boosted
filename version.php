@@ -18,7 +18,8 @@
  * Boosted version file.
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -28,19 +29,19 @@ defined('MOODLE_INTERNAL') || die();
 $plugin->component = 'theme_boosted';
 
 // Boosted version date (YYYYMMDDrr where rr is the release number).
-$plugin->version   = 2023100100;
+$plugin->version   = 2026123000;
 
-// Moodle 4.0 required.
-$plugin->requires  = 2022041200;
+// Moodle 4.4 required.
+$plugin->requires  = 2024042200;
 
-// Moodle versions supported (4.0 to 4.2).
-$plugin->supported = [400, 430];
+// Moodle versions supported (4.4 and 4.5).
+$plugin->supported = [404, 405];
 
 // Boosted version using SemVer (https://semver.org).
-$plugin->release = '1.3.0';
+$plugin->release = '1.5.0';
 
 // Boosted maturity.
 $plugin->maturity = MATURITY_STABLE;
 
 // Boosted dependency of Boost.
-$plugin->dependencies = array('theme_boost' => 2022041200);
+$plugin->dependencies = ['theme_boost' => 2024042200];

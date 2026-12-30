@@ -18,7 +18,7 @@
  * A one column layout for the boosted theme.
  *
  * @package   theme_boosted
- * @copyright 2022 koditik.com
+ * @copyright 2016 Damyon Wiese
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -38,4 +38,3 @@ if (empty($PAGE->layout_options['noactivityheader'])) {
 }
 
 echo $OUTPUT->render_from_template('theme_boosted/columns1', $templatecontext);
-

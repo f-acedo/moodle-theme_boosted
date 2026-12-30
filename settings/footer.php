@@ -18,7 +18,8 @@
  * Footer settings
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -28,14 +29,18 @@ defined('MOODLE_INTERNAL') || die;
     // Colors section.
     $page = new admin_settingpage('theme_boosted_footer', get_string('footersettings', 'theme_boosted'));
 
-    $page->add(new admin_setting_heading('theme_boosted_footer', get_string('footersettings', 'theme_boosted'),
-                   format_text(get_string('footerdesc', 'theme_boosted'), FORMAT_MARKDOWN)));
+    $page->add(new admin_setting_heading(
+        'theme_boosted_footer',
+        get_string('footersettings', 'theme_boosted'),
+        format_text(get_string('footerdesc', 'theme_boosted'), FORMAT_MARKDOWN)
+    ));
 
     $name = 'theme_boosted/footerbgcolor';
     $title = get_string('footerbgcolor', 'theme_boosted');
     $description = get_string('footerbgcolordesc', 'theme_boosted');
     $previewconfig = null;
     $setting = new admin_setting_configcolourpicker($name, $title, $description, '#424242', $previewconfig);
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     $name = 'theme_boosted/footertextcolor';
@@ -43,6 +48,7 @@ defined('MOODLE_INTERNAL') || die;
     $description = get_string('footertextcolordesc', 'theme_boosted');
     $previewconfig = null;
     $setting = new admin_setting_configcolourpicker($name, $title, $description, '#fff', $previewconfig);
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     // Footnote.
@@ -54,8 +60,11 @@ defined('MOODLE_INTERNAL') || die;
 
 
     // Social Icons.
-    $page->add(new admin_setting_heading('theme_boosted_footer', get_string('footersettings', 'theme_boosted'),
-                   format_text(get_string('footerdesc', 'theme_boosted'), FORMAT_MARKDOWN)));
+    $page->add(new admin_setting_heading(
+        'theme_boosted_footer',
+        get_string('footersettings', 'theme_boosted'),
+        format_text(get_string('footerdesc', 'theme_boosted'), FORMAT_MARKDOWN)
+    ));
 
     // Social icons list.
     $name = 'theme_boosted/socialiconslist';
@@ -66,30 +75,36 @@ defined('MOODLE_INTERNAL') || die;
     $page->add($setting);
 
     // Blocks.
-    $page->add(new admin_setting_heading('theme_boosted_footerblocks',
-                                          get_string('footerblocks',
-                                          'theme_boosted'),
-                                          format_text(get_string('footerblocksdesc', 'theme_boosted'),
-                                          FORMAT_MARKDOWN)));
+    $page->add(new admin_setting_heading(
+        'theme_boosted_footerblocks',
+        get_string(
+            'footerblocks',
+            'theme_boosted'
+        ),
+        format_text(
+            get_string('footerblocksdesc', 'theme_boosted'),
+            FORMAT_MARKDOWN
+        )
+    ));
 
     // Block layout (number of blocks to show, 4 by default).
     $name = 'theme_boosted/footerlayout';
     $title = get_string('footerlayout', 'theme_boosted');
     $description = get_string('footerlayoutdesc', 'theme_boosted');
-    $setting = new admin_setting_configselect($name, $title, $description, 4, $from1to4);
+    $setting = new admin_setting_configselect($name, $title, $description, 4, $numberofblocks);
     $page->add($setting);
 
-    // Block content.
-    for ($i = 1; $i <= get_config('theme_boosted', 'footerlayout'); $i++) {
-        $name = 'theme_boosted/footerblocktitle'.$i;
+    // Block content: always the four blocks, the ones above the number selected are hidden below.
+    for ($i = 1; $i <= 4; $i++) {
+        $name = 'theme_boosted/footerblocktitle' . $i;
         $title = get_string('footerheader', 'theme_boosted') . ' ' . $i;
-        $description = get_string('footerdesc', 'theme_boosted') . ' ' . $i;
+        $description = get_string('footerheaderdesc', 'theme_boosted') . ' ' . $i;
         $setting = new admin_setting_configtext($name, $title, $description, '');
         $page->add($setting);
 
-        $name = 'theme_boosted/footerblockcontent'.$i;
+        $name = 'theme_boosted/footerblockcontent' . $i;
         $title = get_string('footercontent', 'theme_boosted') . ' ' . $i;
-        $description = get_string('footercontentdesc', 'theme_boosted') . ' ' .$i;
+        $description = get_string('footercontentdesc', 'theme_boosted') . ' ' . $i;
         $setting = new admin_setting_confightmleditor($name, $title, $description, '');
         $page->add($setting);
     }
@@ -97,3 +112,10 @@ defined('MOODLE_INTERNAL') || die;
     // End settings.
     $setting->set_updatedcallback('theme_reset_all_caches');
     $settings->add($page);
+
+    // Moodle only reads the dependencies of the whole settings page, not the ones of its tabs.
+    for ($i = 1; $i <= 4; $i++) {
+        $fewerblocks = implode('|', range(0, $i - 1));
+        $settings->hide_if('theme_boosted/footerblocktitle' . $i, 'theme_boosted/footerlayout', 'in', $fewerblocks);
+        $settings->hide_if('theme_boosted/footerblockcontent' . $i, 'theme_boosted/footerlayout', 'in', $fewerblocks);
+    }

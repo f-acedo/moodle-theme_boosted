@@ -16,8 +16,10 @@
 }}
 {{!
     @template theme_boosted/frontpage
-    @copyright 2022-2023 koditik.com
+    @copyright 2022-2025 koditik dev team
+    @copyright 2026-2027 Fernando Acedo
 
+    Boosted front page template.
 
     Context variables required for this template:
     * sitename - The name of the site
@@ -64,10 +66,10 @@
             {{$id}}theme_boost-drawers-blocks{{/id}}
             {{$drawerclasses}}drawer drawer-right{{#blockdraweropen}} show{{/blockdraweropen}}{{/drawerclasses}}
             {{$drawercontent}}
-                <section class="d-print-none" aria-label="{{#str}}blocks{{/str}}">
+                <div class="d-print-none">
                     {{{ addblockbutton }}}
                     {{{ sidepreblocks }}}
-                </section>
+                </div>
             {{/drawercontent}}
             {{$drawerpreferencename}}drawer-open-block{{/drawerpreferencename}}
             {{$forceopen}}{{#forceblockdraweropen}}1{{/forceblockdraweropen}}{{/forceopen}}
@@ -82,7 +84,10 @@
 
             <div id="page-content" class="pb-3 d-print-block">
                 <div id="region-main-box">
-                    <section id="region-main" aria-label="{{#str}}content{{/str}}">
+                    <div id="region-main">
+                        {{#showsiteheading}}
+                            <header class="sr-only"><h1>{{{ sitename }}}</h1></header>
+                        {{/showsiteheading}}
                         {{#showbanner}}
                         <div id="top-banner" class="d-flex justify-content-center align-items-{{{bannertextvalign}}}">
                             <div class="text-center mb-3">
@@ -91,7 +96,7 @@
                                 {{/showbannertext}}
 
                                 {{#showbannerbutton}}
-                                    <a href="{{{bannerbuttonlink}}}" class="btn btn-primary btn-lg mt-1" id="top-banner-button">{{{bannerbutton}}}</a>
+                                    <a href="{{bannerbuttonlink}}" class="btn btn-primary btn-lg mt-1" id="top-banner-button">{{{bannerbutton}}}</a>
                                 {{/showbannerbutton}}
                             </div>
                         </div>
@@ -128,7 +133,8 @@
                         </section>
 
                         {{{ output.main_content }}}
-                    </section>
+
+                    </div>
                 </div>
             </div>
         </div>

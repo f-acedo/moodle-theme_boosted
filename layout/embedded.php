@@ -18,13 +18,13 @@
  * An embedded layout for the boosted theme.
  *
  * @package   theme_boosted
- * @copyright 2022 koditik.com
+ * @copyright 2016 Damyon Wiese
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$fakeblockshtml = $OUTPUT->blocks('side-pre', array(), 'aside', true);
+$fakeblockshtml = $OUTPUT->blocks('side-pre', [], 'aside', true);
 $hasfakeblocks = strpos($fakeblockshtml, 'data-block="_fake"') !== false;
 $renderer = $PAGE->get_renderer('core');
 

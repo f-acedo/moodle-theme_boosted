@@ -15,10 +15,9 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template theme_boosted/maintenance
-    @copyright 2022-2023 koditik.com
+    @template theme_boosted/embedded
 
-    Boosted maintenance layout template.
+    Boosted embedded layout template.
 
     Context variables required for this template:
     * output - The core renderer for the page
@@ -29,14 +28,14 @@
     {
         "output": {
             "doctype": "<!DOCTYPE html>",
-            "htmlattributes": "The attributes that should be added to the <html> tag",
+            "htmlattributes": "lang=\"en\"",
             "page_title": "Test page",
             "favicon": "favicon.ico",
-            "standard_head_html": "The standard tags that should be included in the <head> tag",
-            "body_attributes": "The attributes to use within the body tag",
-            "standard_top_of_body_html": "The standard tags that should be output just inside the start of the <body> tag",
+            "standard_head_html": "",
+            "body_attributes": "id=\"page-embedded\"",
+            "standard_top_of_body_html": "",
             "main_content": "<h1>Headings make html validators happier</h1>",
-            "standard_end_of_body_html": "The standard tags that should be output after everything else"
+            "standard_end_of_body_html": ""
          },
          "hasfakeblocks": true,
          "fakeblocks": "<h2>Fake blocks html goes here</h2>"
@@ -62,6 +61,9 @@
         </section>
     {{/hasfakeblocks}}
     <section class="embedded-main">
+        {{#headercontent}}
+            {{> core/activity_header }}
+        {{/headercontent}}
         {{{ output.main_content }}}
     </section>
 </div>

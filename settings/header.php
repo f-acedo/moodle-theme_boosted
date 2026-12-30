@@ -15,10 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Colors settings
+ * Header settings
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -28,8 +29,11 @@ defined('MOODLE_INTERNAL') || die;
     // Colors section.
     $page = new admin_settingpage('theme_boosted_header', get_string('headersettings', 'theme_boosted'));
 
-    $page->add(new admin_setting_heading('theme_boosted_header', get_string('headersettings', 'theme_boosted'),
-                   format_text(get_string('headerdesc', 'theme_boosted'), FORMAT_MARKDOWN)));
+    $page->add(new admin_setting_heading(
+        'theme_boosted_header',
+        get_string('headersettings', 'theme_boosted'),
+        format_text(get_string('headerdesc', 'theme_boosted'), FORMAT_MARKDOWN)
+    ));
 
     // Header colors heading.
     $name = 'theme_boosted/settingsheadercolors';
@@ -42,6 +46,7 @@ defined('MOODLE_INTERNAL') || die;
     $description = get_string('headerbgcolordesc', 'theme_boosted');
     $previewconfig = null;
     $setting = new admin_setting_configcolourpicker($name, $title, $description, '#fff', $previewconfig);
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     $name = 'theme_boosted/headertextcolor';

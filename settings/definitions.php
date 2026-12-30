@@ -15,10 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Definitions for settings
+ * Lists of options shared by the settings pages
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -26,7 +27,7 @@
 defined('MOODLE_INTERNAL') || die;
 
 // Fonts Regular list.
-$mfonts = array(
+$mfonts = [
     'lato-v23-latin-regular.woff2' => 'Lato',
     'lexend-deca-v17-latin-regular.woff2' => 'Lexend Deca',
     'montserrat-v25-latin-regular.woff2' => 'Montserrat',
@@ -37,11 +38,11 @@ $mfonts = array(
     'poppins-v20-latin-regular.woff2' => 'Poppins',
     'raleway-v28-latin-regular.woff2' => 'Raleway',
     'roboto-v30-latin-regular.woff2' => 'Roboto',
-    'source-sans-pro-v21-latin-regular.woff2' => 'Source Sans Pro'
-);
+    'source-sans-pro-v21-latin-regular.woff2' => 'Source Sans Pro',
+];
 
 // Fonts Bold list.
-$hfonts = array(
+$hfonts = [
     'lato-v23-latin-700.woff2' => 'Lato',
     'lexend-deca-v17-latin-700.woff2' => 'Lexend Deca',
     'montserrat-v25-latin-700.woff2' => 'Montserrat',
@@ -52,11 +53,11 @@ $hfonts = array(
     'poppins-v20-latin-700.woff2' => 'Poppins',
     'raleway-v28-latin-700.woff2' => 'Raleway',
     'roboto-v30-latin-700.woff2' => 'Roboto',
-    'source-sans-pro-v21-latin-700.woff2' => 'Source Sans Pro'
-);
+    'source-sans-pro-v21-latin-700.woff2' => 'Source Sans Pro',
+];
 
 // Fonts.
-$standardfontsize = array(
+$standardfontsize = [
     '0.5rem' => '0.5rem',
     '0.6rem' => '0.6rem',
     '0.7rem' => '0.7rem',
@@ -68,35 +69,38 @@ $standardfontsize = array(
     '1.3rem' => '1.3rem',
     '1.4rem' => '1.4rem',
     '1.5rem' => '1.5rem',
-);
+];
 
-$from100to900  = array();
+$from100to900  = [];
 for ($i = 100; $i < 901; $i += 100) {
     $from100to900[$i] = $i;
 }
 
-// Numbers.
-$from1to4 = array();
-for ($i = 1; $i < 5; $i++) {
-    $from1to4[$i] = $i;
-}
+// Number of blocks (footer and information blocks).
+$numberofblocks = [
+    0 => get_string('noblocks', 'theme_boosted'),
+    1 => get_string('oneblock', 'theme_boosted'),
+    2 => get_string('twoblocks', 'theme_boosted'),
+    3 => get_string('threeblocks', 'theme_boosted'),
+    4 => get_string('fourblocks', 'theme_boosted'),
+];
 
 // Percentages.
-$from50to100percent = array();
+$from50to100percent = [];
 for ($i = 50; $i < 101; $i += 10) {
     $from50to100percent[$i . '%'] = $i . '%';
 }
 
 // Text Horizontal Alignment.
-$halignment = array(
+$halignment = [
     'left'   => get_string('left', 'theme_boosted'),
     'center' => get_string('centre', 'theme_boosted'),
     'right'  => get_string('right', 'theme_boosted'),
-);
+];
 
 // Text Vertical Alignment.
-$valignment = array(
+$valignment = [
     'start'   => get_string('top', 'theme_boosted'),
     'center' => get_string('centre', 'theme_boosted'),
     'end'  => get_string('bottom', 'theme_boosted'),
-);
+];

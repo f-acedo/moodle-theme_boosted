@@ -16,7 +16,8 @@
 }}
 {{!
     @template theme_boosted/login
-    @copyright 2022-2023 koditik.com
+    @copyright 2022-2025 koditik dev team
+    @copyright 2026-2027 Fernando Acedo
 
     Login page template
 
@@ -27,7 +28,8 @@
             "page_title": "Login page",
             "favicon": "favicon.ico",
             "main_content": "<h1>Headers keep HTML validators happy</h1>"
-        }
+        },
+        "loginboxalign": "center"
     }
 }}
     {{> theme_boosted/head }}
@@ -42,16 +44,17 @@
         <div id="page" class="container-fluid mt-0">
             <div id="page-content" class="row">
                 <div id="region-main-box" class="col-12">
-                    <section id="region-main" class="col-12 h-100" aria-label="{{#str}}content{{/str}}">
+                    <div id="region-main" class="col-12 h-100">
                     <div class="login-wrapper" style="justify-content: {{{loginboxalign}}};">
                         <div class="login-container">
                         {{{ output.main_content }}}
                         </div>
                     </div>
-                    </section>
+                    </div>
                 </div>
             </div>
         </div>
+        {{> theme_boosted/footer }}
     </div>
     </body>
 </html>

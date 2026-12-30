@@ -18,97 +18,29 @@
  * Privacy Subsystem implementation for theme_boosted.
  *
  * @package    theme_boosted
- * @copyright  2022 koditik.com
+ * @copyright  2018 Andrew Nicols <andrew@nicols.co.uk>
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace theme_boosted\privacy;
 
-use \core_privacy\local\metadata\collection;
-
 /**
- * The boosted theme stores a user preference data.
+ * The Boosted theme stores no personal data. The drawer preferences belong to Boost, whose provider exports them.
  *
- * @copyright  2022 koditik.com
+ * @copyright  2018 Andrew Nicols <andrew@nicols.co.uk>
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements
-    // This plugin has data.
-    \core_privacy\local\metadata\provider,
-    // This plugin has some sitewide user preferences to export.
-    \core_privacy\local\request\user_preference_provider {
-
-    /** The user preference for the navigation drawer. */
-    const DRAWER_OPEN_NAV = 'drawer-open-nav';
-
-    /** The user preferences for the course index. */
-    const DRAWER_OPEN_INDEX = 'drawer-open-index';
-
-    /** The user preferences for the blocks drawer. */
-    const DRAWER_OPEN_BLOCK = 'drawer-open-block';
-
+class provider implements \core_privacy\local\metadata\null_provider {
     /**
-     * Returns meta data about this system.
+     * Returns the identifier of the string that explains why no data is stored.
      *
-     * @param  collection $items The initialised item collection to add items to.
-     * @return collection A listing of user data stored through this system.
+     * @return string
      */
-    public static function get_metadata(collection $items) : collection {
-        $items->add_user_preference(self::DRAWER_OPEN_NAV, 'privacy:metadata:preference:draweropennav');
-        $items->add_user_preference(self::DRAWER_OPEN_INDEX, 'privacy:metadata:preference:draweropenindex');
-        $items->add_user_preference(self::DRAWER_OPEN_BLOCK, 'privacy:metadata:preference:draweropenblock');
-        return $items;
-    }
-
-    /**
-     * Store all user preferences for the plugin.
-     *
-     * @param int $userid The userid of the user whose data is to be exported.
-     */
-    public static function export_user_preferences(int $userid) {
-        $draweropennavpref = get_user_preferences(self::DRAWER_OPEN_NAV, null, $userid);
-
-        if (isset($draweropennavpref)) {
-            $preferencestring = get_string('privacy:drawernavclosed', 'theme_boosted');
-            if ($draweropennavpref == 'true') {
-                $preferencestring = get_string('privacy:drawernavopen', 'theme_boosted');
-            }
-            \core_privacy\local\request\writer::export_user_preference(
-                'theme_boosted',
-                self::DRAWER_OPEN_NAV,
-                $draweropennavpref,
-                $preferencestring
-            );
-        }
-
-        $draweropenindexpref = get_user_preferences(self::DRAWER_OPEN_INDEX, null, $userid);
-
-        if (isset($draweropenindexpref)) {
-            $preferencestring = get_string('privacy:drawerindexclosed', 'theme_boosted');
-            if ($draweropenindexpref == 1) {
-                $preferencestring = get_string('privacy:drawerindexopen', 'theme_boosted');
-            }
-            \core_privacy\local\request\writer::export_user_preference(
-                'theme_boosted',
-                self::DRAWER_OPEN_INDEX,
-                $draweropenindexpref,
-                $preferencestring
-            );
-        }
-
-        $draweropenblockpref = get_user_preferences(self::DRAWER_OPEN_BLOCK, null, $userid);
-
-        if (isset($draweropenblockpref)) {
-            $preferencestring = get_string('privacy:drawerblockclosed', 'theme_boosted');
-            if ($draweropenblockpref == 1) {
-                $preferencestring = get_string('privacy:drawerblockopen', 'theme_boosted');
-            }
-            \core_privacy\local\request\writer::export_user_preference(
-                'theme_boosted',
-                self::DRAWER_OPEN_BLOCK,
-                $draweropenblockpref,
-                $preferencestring
-            );
-        }
+    public static function get_reason(): string {
+        return 'privacy:metadata';
     }
 }

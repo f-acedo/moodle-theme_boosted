@@ -15,10 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Version details
+ * Login page settings
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -40,12 +41,14 @@ $page->add(new admin_setting_heading(
     $name = 'theme_boosted/loginbackgroundimage';
     $title = get_string('loginbackgroundimage', 'theme_boosted');
     $description = get_string('loginbackgroundimage_desc', 'theme_boosted');
-    $setting = new admin_setting_configstoredfile($name,
-                                                  $title,
-                                                  $description,
-                                                  'loginbackgroundimage',
-                                                  0,
-                                                  array('maxfiles' => 1, 'accepted_types' => array('.png, .jpg, .gif')));
+    $setting = new admin_setting_configstoredfile(
+        $name,
+        $title,
+        $description,
+        'loginbackgroundimage',
+        0,
+        ['maxfiles' => 1, 'accepted_types' => ['.png', '.jpg', '.gif']]
+    );
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 

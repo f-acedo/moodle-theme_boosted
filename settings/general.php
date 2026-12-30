@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Version details
+ * General settings
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2016 Ryan Wyllie
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -31,8 +33,13 @@ $page = new admin_settingpage('theme_boosted_general', get_string('generalsettin
     // Blocks to be excluded when this theme is enabled in the "Add a block" list: Administration, Navigation, Courses and
     // Section links.
     $default = 'navigation,settings,course_list,section_links';
-    $setting = new admin_setting_configtext('theme_boosted/unaddableblocks',
-        get_string('unaddableblocks', 'theme_boosted'), get_string('unaddableblocks_desc', 'theme_boosted'), $default, PARAM_TEXT);
+    $setting = new admin_setting_configtext(
+        'theme_boosted/unaddableblocks',
+        get_string('unaddableblocks', 'theme_boosted'),
+        get_string('unaddableblocks_desc', 'theme_boosted'),
+        $default,
+        PARAM_TEXT
+    );
     $page->add($setting);
 
     // Presets selection (fallback to default.scss).
@@ -60,23 +67,33 @@ $page = new admin_settingpage('theme_boosted_general', get_string('generalsettin
     $name = 'theme_boosted/favicon';
     $title = get_string('favicon', 'theme_boosted');
     $description = get_string('favicondesc', 'theme_boosted');
-    $setting = new admin_setting_configstoredfile($name, $title, $description,
-                                                    'favicon',
-                                                    0,
-                                                    array(
+    $setting = new admin_setting_configstoredfile(
+        $name,
+        $title,
+        $description,
+        'favicon',
+        0,
+        [
                                                         'maxfiles' => 1,
-                                                        'accepted_types' => array('.png')));
+        'accepted_types' => ['.png']]
+    );
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     // Background image setting.
     $name = 'theme_boosted/backgroundimage';
     $title = get_string('backgroundimage', 'theme_boosted');
     $description = get_string('backgroundimage_desc', 'theme_boosted');
-    $setting = new admin_setting_configstoredfile($name, $title, $description,
-                                                 'backgroundimage',
-                                                 0,
-                                                 array('maxfiles' => 1,
-                                                       'accepted_types' => array('.png, .jpg, .gif')));
+    $setting = new admin_setting_configstoredfile(
+        $name,
+        $title,
+        $description,
+        'backgroundimage',
+        0,
+        ['maxfiles' => 1,
+        'accepted_types' => ['.png', '.jpg', '.gif']]
+    );
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     // Content page width.

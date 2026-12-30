@@ -18,7 +18,8 @@
  * Colors settings
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -28,8 +29,11 @@ defined('MOODLE_INTERNAL') || die;
     // Colors section.
     $page = new admin_settingpage('theme_boosted_colors', get_string('colorsettings', 'theme_boosted'));
 
-    $page->add(new admin_setting_heading('theme_boosted_color', get_string('colorsettings', 'theme_boosted'),
-                   format_text(get_string('colordesc', 'theme_boosted'), FORMAT_MARKDOWN)));
+    $page->add(new admin_setting_heading(
+        'theme_boosted_color',
+        get_string('colorsettings', 'theme_boosted'),
+        format_text(get_string('colordesc', 'theme_boosted'), FORMAT_MARKDOWN)
+    ));
 
     // Main colors heading.
     $name = 'theme_boosted/settingsmaincolors';
@@ -42,7 +46,8 @@ defined('MOODLE_INTERNAL') || die;
     $name = 'theme_boosted/brandcolor';
     $title = get_string('brandcolor', 'theme_boosted');
     $description = get_string('brandcolor_desc', 'theme_boosted');
-    $setting = new admin_setting_configcolourpicker($name, $title, $description, '#3a89e4');
+    $setting = new admin_setting_configcolourpicker($name, $title, $description, '#0f6cbf');
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     // Site background color.
@@ -51,6 +56,7 @@ defined('MOODLE_INTERNAL') || die;
     $description = get_string('pagebgcolordesc', 'theme_boosted');
     $previewconfig = null;
     $setting = new admin_setting_configcolourpicker($name, $title, $description, '#89e43a', $previewconfig);
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
 
@@ -66,6 +72,7 @@ defined('MOODLE_INTERNAL') || die;
     $description = get_string('focusborderdesc', 'theme_boosted');
     $previewconfig = null;
     $setting = new admin_setting_configcolourpicker($name, $title, $description, '#3a89e4', $previewconfig);
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     // Selection text color.
@@ -74,6 +81,7 @@ defined('MOODLE_INTERNAL') || die;
     $description = get_string('selectiontextdesc', 'theme_boosted');
     $previewconfig = null;
     $setting = new admin_setting_configcolourpicker($name, $title, $description, '#000', $previewconfig);
+    $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
     // Selection background color.

@@ -15,7 +15,23 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    Page header.
+    @template theme_boosted/head
+
+    HTML head of the page.
+
+    Context variables required for this template:
+    * output - The core renderer for the page
+
+    Example context (json):
+    {
+        "output": {
+            "doctype": "<!DOCTYPE html>",
+            "htmlattributes": "lang=\"en\"",
+            "page_title": "Test page",
+            "favicon": "favicon.ico",
+            "standard_head_html": ""
+        }
+    }
 }}
 {{{ output.doctype }}}
 <html {{{ output.htmlattributes }}}>

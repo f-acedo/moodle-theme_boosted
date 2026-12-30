@@ -16,7 +16,8 @@
 }}
 {{!
     @template core_admin/setting
-    @copyright 2022-2023 koditik.com
+    @copyright 2022-2025 koditik dev team
+    @copyright 2026-2027 Fernando Acedo
 
     Admin setting template.
 
@@ -35,12 +36,13 @@
     Example context (json):
     {
         "title": "Setting title",
+        "id": "admin-name",
         "labelfor": "id0",
         "override": "Overidden",
         "warning": "Warning",
         "name": "Name",
         "error": "Error",
-        "element": "Raw HTML",
+        "element": "<input type=\"text\" id=\"id0\">",
         "forceltr": false,
         "default": "Default value"
     }
@@ -56,10 +58,10 @@
             <p {{#labelfor}}id="{{labelfor}}_label"{{/labelfor}}>
                 {{{title}}}
                 {{#override}}
-                    <div class="alert alert-info">{{override}}</div>
+                    <span class="alert alert-info d-block">{{override}}</span>
                 {{/override}}
                 {{#warning}}
-                    <div class="alert alert-warning">{{warning}}</div>
+                    <span class="alert alert-warning d-block">{{warning}}</span>
                 {{/warning}}
             </p>
         {{/customcontrol}}
@@ -67,10 +69,10 @@
         <label {{#labelfor}}for="{{labelfor}}"{{/labelfor}}>
             {{{title}}}
             {{#override}}
-                <div class="alert alert-danger">{{override}}</div>
+                <span class="alert alert-danger d-block">{{override}}</span>
             {{/override}}
             {{#warning}}
-                <div class="alert alert-danger">{{warning}}</div>
+                <span class="alert alert-danger d-block">{{warning}}</span>
             {{/warning}}
         </label>
         {{/customcontrol}}

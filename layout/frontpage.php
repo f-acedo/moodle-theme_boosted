@@ -18,7 +18,9 @@
  * Frontpage layout for boosted theme.
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2021 Bas Brands
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -29,10 +31,6 @@ require_once($CFG->dirroot . '/course/lib.php');
 
 // Add block button in editing mode.
 $addblockbutton = $OUTPUT->addblockbutton();
-
-user_preference_allow_ajax_update('drawer-open-nav', PARAM_ALPHA);
-user_preference_allow_ajax_update('drawer-open-index', PARAM_BOOL);
-user_preference_allow_ajax_update('drawer-open-block', PARAM_BOOL);
 
 if (isloggedin()) {
     $courseindexopen = (get_user_preferences('drawer-open-index', true) == true);
@@ -119,25 +117,16 @@ if (!empty($PAGE->theme->settings->bannerbutton)) {
     $showbannerbutton = true;
 }
 
-$bannertext = $PAGE->theme->settings->bannertext;
-$bannertextvalign = $PAGE->theme->settings->bannertextvalign;
-$bannerbutton = $PAGE->theme->settings->bannerbutton;
-$bannerbuttonlink = $PAGE->theme->settings->bannerbuttonlink;
+$bannertext = $PAGE->theme->settings->bannertext ?? '';
+$bannertextvalign = $PAGE->theme->settings->bannertextvalign ?? '';
+$bannerbutton = $PAGE->theme->settings->bannerbutton ?? '';
+// Cleaned here too: values saved before the setting was limited to URLs are still in the database.
+$bannerbuttonlink = clean_param($PAGE->theme->settings->bannerbuttonlink ?? '', PARAM_URL);
 
 // Footer.
 $hasfooterblocks = false;
 $hassocialicons = false;
 $showfootermobile = false;
-
-$footerblocktitle1 = '';
-$footerblocktitle2 = '';
-$footerblocktitle3 = '';
-$footerblocktitle4 = '';
-
-$footerblockcontent1 = '';
-$footerblockcontent2 = '';
-$footerblockcontent3 = '';
-$footerblockcontent4 = '';
 
 $socialicons = '';
 
@@ -151,48 +140,26 @@ if (!empty($PAGE->theme->settings->showfootermobile)) {
 
 if (!empty($PAGE->theme->settings->socialiconslist)) {
     $hassocialicons = true;
-    $socialiconslist = $PAGE->theme->settings->socialiconslist;
+    $socialiconslist = $PAGE->theme->settings->socialiconslist ?? '';
     $socialicons = $OUTPUT->social_icons($socialiconslist);
 }
 
-$footerblocktitle1 = $PAGE->theme->settings->footerblocktitle1;
-$footerblocktitle2 = $PAGE->theme->settings->footerblocktitle2;
-$footerblocktitle3 = $PAGE->theme->settings->footerblocktitle3;
-$footerblocktitle4 = $PAGE->theme->settings->footerblocktitle4;
+$footernote = $PAGE->theme->settings->footnote ?? '';
+$footerblocks = theme_boosted_footer_blocks($PAGE->theme);
 
-$footerblockcontent1 = $PAGE->theme->settings->footerblockcontent1;
-$footerblockcontent2 = $PAGE->theme->settings->footerblockcontent2;
-$footerblockcontent3 = $PAGE->theme->settings->footerblockcontent3;
-$footerblockcontent4 = $PAGE->theme->settings->footerblockcontent4;
+// Info Blocks: as many as the "Number of information blocks" setting says, and only those with content.
+// A block that is turned off keeps its content in the database, so having content is not enough to show it.
+$infoblocks = (int) ($PAGE->theme->settings->infoblockslayout ?? 0);
 
-$footernote = $PAGE->theme->settings->footnote;
+$infoblockcontent1 = $PAGE->theme->settings->infoblockcontent1 ?? '';
+$infoblockcontent2 = $PAGE->theme->settings->infoblockcontent2 ?? '';
+$infoblockcontent3 = $PAGE->theme->settings->infoblockcontent3 ?? '';
+$infoblockcontent4 = $PAGE->theme->settings->infoblockcontent4 ?? '';
 
-// Info Blocks.
-$infoblock1 = false;
-$infoblock2 = false;
-$infoblock3 = false;
-$infoblock4 = false;
-$infoblocks = 4;
-
-$infoblocks = $PAGE->theme->settings->infoblockslayout;
-
-$infoblockcontent1 = $PAGE->theme->settings->infoblockcontent1;
-$infoblockcontent2 = $PAGE->theme->settings->infoblockcontent2;
-$infoblockcontent3 = $PAGE->theme->settings->infoblockcontent3;
-$infoblockcontent4 = $PAGE->theme->settings->infoblockcontent4;
-
-if (!empty($infoblockcontent1)) {
-    $infoblock1 = true;
-}
-if (!empty($infoblockcontent2)) {
-    $infoblock2 = true;
-}
-if (!empty($infoblockcontent3)) {
-    $infoblock3 = true;
-}
-if (!empty($infoblockcontent4)) {
-    $infoblock4 = true;
-}
+$infoblock1 = $infoblocks >= 1 && !empty($infoblockcontent1);
+$infoblock2 = $infoblocks >= 2 && !empty($infoblockcontent2);
+$infoblock3 = $infoblocks >= 3 && !empty($infoblockcontent3);
+$infoblock4 = $infoblocks >= 4 && !empty($infoblockcontent4);
 
 $templatecontext = [
     'sitename' => format_string($SITE->shortname, true, ['context' => context_course::instance(SITEID), "escape" => false]),
@@ -219,6 +186,8 @@ $templatecontext = [
     'bannerbutton' => $bannerbutton,
     'bannerbuttonlink' => $bannerbuttonlink,
     'showbanner' => $showbanner,
+    // The page needs a level one heading: the site name, for screen readers, unless the banner shows its own.
+    'showsiteheading' => !($showbanner && $showbannertext),
     'showbannermobile' => $showbannermobile,
     'showbannertext' => $showbannertext,
     'showbannerbutton' => $showbannerbutton,
@@ -233,14 +202,7 @@ $templatecontext = [
     'showfootermobile' => $showfootermobile,
     'hasfooterblocks' => $hasfooterblocks,
     'footernote' => $footernote,
-    'footerblocktitle1' => $footerblocktitle1,
-    'footerblocktitle2' => $footerblocktitle2,
-    'footerblocktitle3' => $footerblocktitle3,
-    'footerblocktitle4' => $footerblocktitle4,
-    'footerblockcontent1' => $footerblockcontent1,
-    'footerblockcontent2' => $footerblockcontent2,
-    'footerblockcontent3' => $footerblockcontent3,
-    'footerblockcontent4' => $footerblockcontent4,
+    'footerblocks' => $footerblocks,
     'socialicons' => $socialicons,
 ];
 

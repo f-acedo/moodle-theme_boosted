@@ -18,7 +18,8 @@
  * Advanced settings
  *
  * @package    theme_boosted
- * @copyright  2022-2023 koditik.com
+ * @copyright  2022-2025 koditik dev team
+ * @copyright  2026-2027 Fernando Acedo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  *
  */
@@ -29,28 +30,34 @@ defined('MOODLE_INTERNAL') || die;
 $page = new admin_settingpage('theme_boosted_advanced', get_string('advancedsettings', 'theme_boosted'));
 
 // Raw SCSS to include before the content.
-$setting = new admin_setting_scsscode('theme_boosted/scsspre',
-                                       get_string('rawscsspre',
-                                       'theme_boosted'),
-                                       get_string('rawscsspre_desc', 'theme_boosted'),
-                                       '',
-                                       PARAM_RAW);
+$setting = new admin_setting_scsscode(
+    'theme_boosted/scsspre',
+    get_string(
+        'rawscsspre',
+        'theme_boosted'
+    ),
+    get_string('rawscsspre_desc', 'theme_boosted'),
+    '',
+    PARAM_RAW
+);
 
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
 // Raw SCSS to include after the content.
-$setting = new admin_setting_scsscode('theme_boosted/scss',
-                                        get_string('rawscss',
-                                        'theme_boosted'),
-                                        get_string('rawscss_desc', 'theme_boosted'),
-                                        '',
-                                        PARAM_RAW);
+$setting = new admin_setting_scsscode(
+    'theme_boosted/scss',
+    get_string(
+        'rawscss',
+        'theme_boosted'
+    ),
+    get_string('rawscss_desc', 'theme_boosted'),
+    '',
+    PARAM_RAW
+);
 
 $setting->set_updatedcallback('theme_reset_all_caches');
 
 $page->add($setting);
 
 $settings->add($page);
-
-
