@@ -4,7 +4,7 @@
 # Boosted theme #
 **Boosted: a Moodle theme to give your site its own look in minutes**
 
-**Languages:** English · [Español](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/es/README.md) · [Français](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/fr/README.md) · [Italiano](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/it/README.md) · [Português (Brasil)](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/pt_br/README.md) · [Deutsch](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/de/README.md)
+**Languages:** English · [Español](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/es/README.md) · [Català](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/ca/README.md) · [Français](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/fr/README.md) · [Italiano](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/it/README.md) · [Português (Brasil)](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/pt_br/README.md) · [Deutsch](https://github.com/f-acedo/moodle-theme_boosted_langpacks/blob/main/de/README.md)
 
 Boosted is a theme for Moodle 4.4 and 4.5, based on Boost.
 
